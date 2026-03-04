@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Pitchaporn</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+pre{
+  font-size:10px;
+  line-height:10px;
+  font-family: monospace;
+  color:#ff7eb9;
+  text-shadow: 0 0 5px #ff7eb9,
+               0 0 10px #ff4da6,
+               0 0 20px #ff1a8c;
+  animation: glow 2s infinite alternate, spin 12s linear infinite;
+}
+
+@keyframes glow{
+  from{ filter: brightness(1); }
+  to{ filter: brightness(1.7); }
+}
+
+@keyframes spin{
+  from{ transform: rotate(0deg) scale(1); }
+  to{ transform: rotate(360deg) scale(1.05); }
+}
+</style>
+</head>
+<body>
+
+<pre id="heart"></pre>
+
+<script>
+let text = "";
+let message = "I love you pitchaporn ";
+
+for(let y=1.5; y>-1.5; y-=0.1){
+  for(let x=-1.5; x<1.5; x+=0.05){
+    let formula = Math.pow(x*x+y*y-1,3) - x*x*y*y*y;
+    text += formula <= 0 ? message : " ";
+  }
+  text += "\n";
+}
+
+document.getElementById("heart").innerText = text;
+</script>
+
+</body>
+</html>
